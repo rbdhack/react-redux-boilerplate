@@ -1,4 +1,9 @@
 import { createBrowserHistory } from 'history';
+import { createReduxHistoryContext } from 'redux-first-history';
 
-const history = createBrowserHistory();
-export default history;
+const { createReduxHistory, routerMiddleware, routerReducer } = createReduxHistoryContext({
+  history: createBrowserHistory(),
+});
+
+export { routerMiddleware, routerReducer, createReduxHistory };
+export default createBrowserHistory();

@@ -1,6 +1,6 @@
 {
-    "parser": "babel-eslint",
-    "extends": ["airbnb", "plugin:react/recommended"],
+    "parser": "@babel/eslint-parser",
+    "extends": ["airbnb", "plugin:react/recommended", "plugin:react-hooks/recommended"],
     "env": {
       "browser": true,
       "node": true,
@@ -10,13 +10,18 @@
     "plugins": [
       "redux-saga",
       "react",
+      "react-hooks",
       "jsx-a11y"
     ],
     "parserOptions": {
-      "ecmaVersion": 6,
+      "ecmaVersion": 2020,
       "sourceType": "module",
       "ecmaFeatures": {
         "jsx": true
+      },
+      "requireConfigFile": false,
+      "babelOptions": {
+        "presets": ["@babel/preset-react"]
       }
     },
     "rules": {
